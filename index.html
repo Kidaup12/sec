@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '994300420191223');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=994300420191223&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<title>Wezesha Restock OS · Know exactly what to restock</title>
+<meta name="description" content="Type in your budget and Wezesha tells you exactly what to reorder, and how much, based on what's actually selling. Stay stocked on your bestsellers, and stop tying up cash in stock that won't move." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<style>
+:root{
+  --canvas:#fafafa; --raised:#fff; --tint:#f3f2f8;
+  --ink:#17171c; --ink-deep:#0b0b10; --ink-soft:#3f3f46; --mute:#71717a; --line:#e7e6ee;
+  --a50:#f3f1ff; --a100:#e6e2ff; --a200:#cfc6ff; --a500:#7a68e2; --a600:#6d5cd6; --a700:#5a4bbf; --a800:#443697;
+  --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --accent-rgb:109,92,214;
+  --soft:0 1px 2px rgba(17,17,30,.04),0 1px 3px rgba(17,17,30,.05);
+  --lift:0 18px 50px rgba(var(--accent-rgb),.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:-.011em;-webkit-font-smoothing:antialiased;line-height:1.5;font-feature-settings:'cv02','cv03','cv11'}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,250,250,.82);backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a600),var(--a800));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;box-shadow:var(--soft)}
+.brand b{font-weight:700;font-size:16px}
+.brand small{display:block;font-weight:500;font-size:10px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:13px;
+  font-size:14.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.16s ease;white-space:nowrap}
+.btn-accent{background:var(--a600);color:#fff;box-shadow:0 6px 18px rgba(var(--accent-rgb),.28)}
+.btn-accent:hover{background:var(--a700);transform:translateY(-1px);box-shadow:0 10px 26px rgba(var(--accent-rgb),.34)}
+.btn-ghost{background:var(--raised);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--tint)}
+.nav .btn{height:40px;padding:0 16px;font-size:13.5px}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 420px at 78% -8%,rgba(var(--accent-rgb),.16),transparent 60%),
+  radial-gradient(620px 340px at 6% 8%,rgba(var(--accent-rgb),.08),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;
+  padding:78px 24px 70px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--a700);
+  background:var(--a50);border:1px solid var(--a200);padding:6px 13px;border-radius:999px;letter-spacing:.01em}
+.eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--a600)}
+h1{font-size:51px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:20px 0 0}
+h1 .g{background:linear-gradient(120deg,var(--a600),var(--a800));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;color:var(--ink-soft);margin:20px 0 0;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{margin-top:20px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:9px}
+.trust .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(21,128,61,.14)}
+
+/* product preview card */
+.preview{background:var(--raised);border:1px solid var(--line);border-radius:20px;box-shadow:var(--lift);overflow:hidden}
+.preview .top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.preview .top .t{font-weight:600;font-size:14px}
+.preview .top .sy{font-size:11px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.preview .top .sy .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.bbar{display:flex;gap:16px;align-items:flex-end;background:var(--a50);border:1px solid var(--a200);border-radius:14px;
+  margin:16px 18px;padding:13px 16px}
+.bbar .f label{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--a800);font-weight:600}
+.bbar .f .v{font-size:19px;font-weight:700;margin-top:2px}
+.bbar .ok{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ok);background:rgba(21,128,61,.1);
+  padding:5px 10px;border-radius:8px}
+.rowi{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--line)}
+.rowi .nm{font-weight:600;font-size:13.5px}
+.rowi .sku{font-size:10.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.rowi .bad{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--bad);background:rgba(185,28,28,.1);padding:3px 8px;border-radius:7px}
+.rowi .q{font-size:15px;font-weight:700;min-width:34px;text-align:right}
+.rowi .tot{font-weight:600;font-size:13px;min-width:64px;text-align:right;font-family:'JetBrains Mono',monospace}
+
+/* sections */
+section{padding:72px 0}
+.sec-h{text-align:center;max-width:60ch;margin:0 auto 44px}
+.sec-h h2{font-size:34px;font-weight:800;letter-spacing:-.025em}
+.sec-h p{font-size:16px;color:var(--mute);margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--soft)}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:var(--a50);border:1px solid var(--a200);display:grid;place-items:center;margin-bottom:16px}
+.feat .ic svg{width:22px;height:22px;color:var(--a700)}
+.feat h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.feat p{font-size:14px;color:var(--ink-soft);margin-top:8px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{position:relative;padding:26px;border-radius:18px;background:var(--tint)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:22px;right:24px;font-size:40px;font-weight:800;
+  color:var(--a200);line-height:1}
+.step h3{font-size:16px;font-weight:700;margin-top:6px}
+.step p{font-size:14px;color:var(--ink-soft);margin-top:8px;max-width:30ch}
+
+/* booking */
+.book{background:linear-gradient(180deg,#fff,var(--a50));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;padding:72px 24px}
+.book .pitch h2{font-size:33px;font-weight:800;letter-spacing:-.025em}
+.book .pitch p{font-size:16px;color:var(--ink-soft);margin-top:14px;max-width:42ch}
+.tick{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
+.tick svg{width:20px;height:20px;color:var(--a600);flex:0 0 20px}
+.offer{margin-top:26px;display:inline-flex;align-items:center;gap:10px;background:var(--a50);border:1px solid var(--a200);
+  border-radius:13px;padding:12px 16px;font-weight:600;font-size:14px;color:var(--a800)}
+.form{background:var(--raised);border:1px solid var(--line);border-radius:22px;box-shadow:var(--lift);padding:30px}
+.form h3{font-size:19px;font-weight:700}
+.form .sm{font-size:13px;color:var(--mute);margin-top:4px;margin-bottom:18px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.fg input,.fg select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:14.5px;
+  font-family:inherit;background:var(--canvas);color:var(--ink);transition:.15s}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--a500);background:#fff;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}
+.form .btn{width:100%;height:52px;font-size:15px;margin-top:6px}
+.form .fine{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.ok-msg{display:none;text-align:center;padding:26px 10px}
+.ok-msg.show{display:block}
+.ok-msg .big{width:56px;height:56px;border-radius:50%;background:rgba(21,128,61,.12);display:grid;place-items:center;margin:0 auto 14px}
+.ok-msg .big svg{width:28px;height:28px;color:var(--ok)}
+.ok-msg h3{font-size:20px;font-weight:700}
+.ok-msg p{font-size:14px;color:var(--ink-soft);margin-top:8px}
+
+footer{padding:40px 0;text-align:center;color:var(--mute);font-size:13px}
+footer .brand{justify-content:center;margin-bottom:12px}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding:54px 24px}
+  h1{font-size:38px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .book .wrap{grid-template-columns:1fr;gap:34px;padding:54px 24px}
+  .preview{order:2}
+}
+</style>
+<style>
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.32)}
+.btn-wa:hover{background:#1ebe5d;transform:translateY(-1px)}
+.btn svg{width:19px;height:19px;flex:0 0 19px}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;font-size:15px;
+  box-shadow:0 12px 30px rgba(37,211,102,.45);transition:.16s}
+.wa-float:hover{background:#1ebe5d;transform:translateY(-2px)}
+.wa-float svg{width:24px;height:24px;flex:0 0 24px}
+.foot-wa{margin-top:8px}
+.foot-wa a{color:var(--a700);font-weight:700}
+.book .wrap{grid-template-columns:1fr;gap:30px}
+.book .pitch{max-width:640px;margin:0 auto;text-align:center}
+.book .pitch .tick{justify-content:center}
+.book .offer{margin-left:auto;margin-right:auto}
+.cal-embed{background:var(--raised);border:1px solid var(--line);border-radius:22px;box-shadow:var(--lift);padding:12px;width:100%;max-width:960px;margin:0 auto}
+#my-cal-inline{height:640px;width:100%;overflow:auto;border-radius:14px}
+.cal-embed .fine{margin-top:12px;text-align:center}
+@media(max-width:760px){#my-cal-inline{height:560px}}
+.foot-by{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.foot-by a{color:var(--a700);font-weight:600}
+@media(max-width:560px){
+  h1{font-size:30px;line-height:1.08}
+  .lede{font-size:15.5px}
+  .hero .wrap{padding:36px 18px 44px;gap:30px}
+  .wrap{padding:0 18px}
+  section{padding:46px 0}
+  .sec-h{margin-bottom:30px}
+  .sec-h h2,.book .pitch h2{font-size:25px}
+  .cta-row{gap:10px}
+  .cta-row .btn{flex:1 1 100%;height:50px}
+  .nav .btn{padding:0 13px;font-size:13px}
+  .feat,.step{padding:22px}
+  .form{padding:20px}
+  .book .wrap{padding:46px 18px}
+  .preview .rowi .tot{display:none}
+  .wa-float{padding:14px;border-radius:50%;gap:0}
+  .wa-float span{display:none}
+  .wa-float svg{width:26px;height:26px;flex:0 0 26px}
+}
+.works{padding:34px 0 6px}
+.works .lab{text-align:center;font-size:12.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-weight:700;margin-bottom:20px}
+.marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;align-items:center;gap:56px;width:max-content;animation:wmarq 28s linear infinite}
+.works:hover .track{animation-play-state:paused}
+.logo{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto;opacity:.92}
+.logo img{height:30px;width:auto;display:block}
+.logo b{font-size:18px;font-weight:700;letter-spacing:-.01em;color:#17171c}
+@keyframes wmarq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;justify-content:center;width:100%}}
+@media(max-width:560px){.works{padding:26px 0 2px}.track{gap:40px}.logo img{height:25px}.logo b{font-size:16px}}
+.nav-links{display:flex;gap:24px;margin-left:auto;margin-right:22px}
+.nav-links a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.nav-links a:hover{color:var(--a700)}
+@media(max-width:760px){.nav-links{display:none}}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--a600);color:#fff;font-weight:800;font-size:15px;margin-bottom:6px}
+.pricing{padding:60px 0}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--line);border-radius:20px;padding:26px 20px;box-shadow:var(--soft)}
+.plan.pop{border:1.5px solid var(--a600);box-shadow:0 16px 44px rgba(109,92,214,.18)}
+.pop-b{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--a600);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.pname{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.price .cur{font-size:14px;font-weight:700;color:var(--mute)}
+.price .amt{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.pper{font-size:12.5px;color:var(--mute);margin-top:3px}
+.pblurb{font-size:13.5px;color:var(--mute);margin:14px 0 16px;min-height:58px}
+.feats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;flex:1 1 auto}
+.feats li{position:relative;padding-left:26px;font-size:13.5px;color:var(--ink);line-height:1.4}
+.feats li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--a50);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d5cd6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-11'/%3E%3C/svg%3E");background-size:11px;background-repeat:no-repeat;background-position:center}
+.pfit{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);font-weight:600;line-height:1.4}
+.pcta{width:100%;margin-top:16px}
+@media(max-width:1080px){.plans{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(max-width:600px){.plans{grid-template-columns:1fr;gap:18px}}
+.faqsec{padding:60px 0;max-width:820px}
+.faqs{display:flex;flex-direction:column;gap:12px}
+.fq{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:0 18px;box-shadow:var(--soft)}
+.fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;font-size:15.5px;font-weight:700;color:var(--ink)}
+.fq summary::-webkit-details-marker{display:none}
+.fq .chev{flex:0 0 auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .18s ease;margin-right:4px}
+.fq[open] .chev{transform:rotate(-135deg)}
+.fq .fa{padding:0 0 18px;font-size:14px;color:var(--ink-soft);line-height:1.6;max-width:64ch}
+@media(max-width:560px){.fq summary{font-size:14.5px}}
+.offerstrip{background:var(--a50);border-top:1px solid var(--a100);border-bottom:1px solid var(--a100)}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:26px 0}
+.ob{display:flex;gap:12px;align-items:flex-start}
+.obic{flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--a200);display:grid;place-items:center;color:var(--a700)}
+.obic svg{width:19px;height:19px}
+.obt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.obt span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+@media(max-width:760px){.offers{grid-template-columns:1fr;gap:16px;padding:22px 18px}}
+.demosec{padding:54px 0}
+.demogrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.demo-card{padding:18px}
+.dhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dhd h3{font-size:15.5px;font-weight:700;margin:0}
+.dtag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--a700);background:var(--a50);border:1px solid var(--a200);padding:3px 8px;border-radius:999px}
+.dctrls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:14px}
+.dctrls label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700;margin-bottom:4px}
+.dctrls input{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px;width:128px;border:1px solid var(--a200);border-radius:10px;padding:7px 10px;color:var(--ink)}
+.dctrls input:focus{outline:none;border-color:var(--a500);box-shadow:0 0 0 3px var(--a100)}
+.dchip{margin-left:auto;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px}
+.dchip.ok{background:rgba(21,128,61,.1);color:var(--ok)}
+.dchip.warn{background:rgba(180,83,9,.1);color:var(--warn)}
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:700;text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.dtable th.r{text-align:right}
+.dtable td{padding:9px 8px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dtable td.r{text-align:right;font-family:'JetBrains Mono',monospace}
+.dtable td b{font-weight:600}
+.dsku{font-size:10px;color:var(--mute);font-family:'JetBrains Mono',monospace;margin-top:1px}
+.dempty{text-align:center;color:var(--mute);padding:18px!important}
+.dpills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.dpill{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer}
+.dpill.on{background:var(--a600);color:#fff;border-color:var(--a600)}
+.dbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.dbadge.bad{background:rgba(185,28,28,.1);color:#b91c1c}
+.dbadge.warn{background:rgba(180,83,9,.1);color:var(--warn)}
+.dbadge.mute{background:var(--tint);color:var(--mute)}
+.dbadge.acc{background:var(--a100);color:var(--a700)}
+.dfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 2px;font-size:12px;color:var(--mute);font-weight:600}
+.dfoot .num{font-size:16px;color:var(--ink);font-weight:800}
+@media(max-width:860px){.demogrid{grid-template-columns:1fr}}
+.demobox{position:relative;border:2px solid var(--a200);border-radius:22px;background:var(--a50);padding:36px 16px 16px;margin-top:16px;box-shadow:0 10px 30px rgba(109,92,214,.10)}
+.demolabel{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--a600);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:5px 14px;border-radius:999px;white-space:nowrap;box-shadow:var(--soft)}
+.demoguide{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:16px}
+.gstep{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.gstep .gn{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--a600);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.gstep b{font-size:13px;font-weight:700}
+.gstep .gsub{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+@media(max-width:560px){.demoguide{flex-direction:column}.gstep{width:100%}}
+</style>
+</head><body>
+<nav class="nav"><div class="wrap">
+  <div class="brand"><div class="mark">W</div><div><b>Wezesha</b><small>Restock OS</small></div></div>
+  <div class="nav-links"><a href="/how/">How it works</a><a href="/pricing/">Pricing</a></div>
+  <a href="/book/" class="btn btn-accent">Book a free demo</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><span class="d"></span> Smart restocking for Kenyan shops</span>
+    <h1>Know exactly what to <span class="g">restock</span>, every single week.</h1>
+    <p class="lede">Type in your budget and Wezesha tells you exactly what to reorder, and how much, based on what's actually selling. Stay stocked on your bestsellers, and stop tying up cash in stock that won't move.</p>
+    <div class="cta-row"><a href="https://wa.me/254758158195?text=Hi%20Wezesha!%20I'd%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> Chat on WhatsApp</a><a href="/book/" class="btn btn-ghost">Book a free demo</a></div>
+    <p class="trust"><span class="dot"></span> Built for pharmacies, retail, beauty & baby shops · Free for 30 days, no card</p>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <div class="top"><div class="t">This week's Buy List</div><div class="sy"><span class="dot"></span> Synced · Shopify</div></div>
+    <div class="bbar"><div class="f"><label>Budget this week</label><div class="v num">KES 800,000</div></div><div class="f"><label>Cover</label><div class="v num">21 days</div></div><div class="ok">Plan ready</div></div>
+    <div class="rowi"><div><div class="nm">Panadol Extra 500mg</div><div class="sku">PCM-IV-100</div></div><span class="bad">3 days left</span><div class="q num">258</div><div class="tot">46,440</div></div>
+<div class="rowi"><div><div class="nm">USN Whey 2kg</div><div class="sku">USN-WP-2K</div></div><span class="bad">4 days left</span><div class="q num">40</div><div class="tot">182,000</div></div>
+<div class="rowi"><div><div class="nm">Pampers Size 4</div><div class="sku">PMP-S4-JB</div></div><span class="bad">5 days left</span><div class="q num">80</div><div class="tot">152,000</div></div>
+  </div>
+</div></header>
+<section class="offerstrip"><div class="wrap offers">
+  <div class="ob"><span class="obic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="obt"><b>We connect it. You don't lift a finger</b><span>We set Wezesha up with your real products.</span></div></div>
+  <div class="ob"><span class="obic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><div class="obt"><b>Your first order plan before you hang up</b><span>Built live on a 15-minute call.</span></div></div>
+  <div class="ob"><span class="obic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="obt"><b>Risk-free. Keep the list either way</b><span>Free 30 days. No money to save in 15 min? You owe nothing.</span></div></div>
+</div></section>
+<section class="works"><div class="wrap">
+    <div class="lab">Works with the system you already use</div>
+    <div class="marquee"><div class="track"><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div><div class="logo"><img src="/logos/shopify.svg" alt="Shopify" /><b>Shopify</b></div><div class="logo"><img src="/logos/woocommerce.svg" alt="WooCommerce" /><b>WooCommerce</b></div><div class="logo"><img src="/logos/odoo.svg" alt="Odoo" /><b>Odoo</b></div><div class="logo"><img src="/logos/zoho.svg" alt="Zoho" /><b>Zoho</b></div><div class="logo"><img src="/logos/quickbooks.svg" alt="QuickBooks" /><b>QuickBooks</b></div><div class="logo"><img src="/logos/sap.svg" alt="SAP" /><b>SAP</b></div><div class="logo"><img src="/logos/xero.svg" alt="Xero" /><b>Xero</b></div><div class="logo"><img src="/logos/sage.svg" alt="Sage" /><b>Sage</b></div></div></div>
+  </div></section>
+<section id="demo" class="wrap demosec">
+  <div class="sec-h"><h2>Test now</h2><p>This is the actual app on a sample Shopify catalogue. Go ahead and click around, nothing to sign up for.</p></div>
+  <div class="demobox">
+    <span class="demolabel">Live demo · try it</span>
+    <div class="demoguide">
+      <div class="gstep"><span class="gn">1</span><div><b>Type a budget and cover days</b><span class="gsub">the buy list rebuilds instantly</span></div></div>
+      <div class="gstep"><span class="gn">2</span><div><b>Tap the tabs</b><span class="gsub">see what is low, dead, or on the way</span></div></div>
+    </div>
+    <div class="demogrid">
+    <div class="card demo-card">
+      <div class="dhd"><h3>Type your budget. Get your buy list.</h3><span class="dtag">live</span></div>
+      <div class="dctrls">
+        <div><label>Budget (KES)</label><input id="dBudget" type="number" min="0" step="50000" value="800000"></div>
+        <div><label>Cover (days)</label><input id="dDays" type="number" min="1" step="1" value="21"></div>
+        <span class="dchip" id="dChip"></span>
+      </div>
+      <table class="dtable"><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Cost</th></tr></thead><tbody id="dPlanRows"></tbody></table>
+      <div class="dfoot"><span id="dPlanCount"></span><span class="num" id="dPlanTotal"></span></div>
+    </div>
+    <div class="card demo-card">
+      <div class="dhd"><h3>One screen: what's low, what's dead.</h3><span class="dtag">live</span></div>
+      <div class="dpills" id="dInvPills"><span class="dpill on" data-f="reorder">Reorder</span><span class="dpill" data-f="stockout">Out of stock</span><span class="dpill" data-f="dead">Dead stock</span><span class="dpill" data-f="onway">On the way</span></div>
+      <table class="dtable"><thead><tr><th>Product</th><th class="r">Stock</th><th class="r">Days / ETA</th><th>Status</th></tr></thead><tbody id="dInvRows"></tbody></table>
+    </div>
+  </div>
+  </div>
+  <script>(function(){
+    const DEMO=[{"n":"Anker PowerCore 10000","sku":"ANK-PC-10K","run":5,"stock":18,"safety":20,"unit":2200,"st":"reorder"},{"n":"Wireless Earbuds Pro","sku":"BUD-TWS-01","run":6,"stock":30,"safety":36,"unit":1800,"st":"reorder"},{"n":"Stanley Tumbler 1L","sku":"STN-TMB-1L","run":3.5,"stock":22,"safety":24,"unit":3500,"st":"reorder"},{"n":"LED Strip Lights 5m","sku":"LED-STR-5M","run":4,"stock":26,"safety":30,"unit":1200,"st":"reorder"},{"n":"Yoga Mat 6mm","sku":"YOG-MAT-6","run":2.5,"stock":20,"safety":22,"unit":1500,"st":"reorder"},{"n":"iPhone 15 Clear Case","sku":"CSE-IP15","run":7,"stock":0,"safety":30,"unit":900,"st":"stockout"},{"n":"Smart Watch Strap 22mm","sku":"WST-STR-22","run":3,"stock":0,"safety":18,"unit":1100,"st":"stockout"},{"n":"Bluetooth Speaker Mini","sku":"SPK-BT-01","run":2,"stock":10,"safety":16,"unit":3200,"st":"onway","oq":80,"eta":"ETA 16 Jun"},{"n":"Selfie Ring Light","sku":"RNG-LT-10","run":0,"stock":40,"unit":1400,"st":"dead"},{"n":"Fidget Toy Pack","sku":"FDG-PK-6","run":0,"stock":120,"unit":300,"st":"dead"}]; const fmt=n=>Math.round(n).toLocaleString('en-US'); const $=i=>document.getElementById(i);
+    function plan(){
+      const days=Math.max(1,parseInt($('dDays').value)||1), budget=Math.max(0,parseInt($('dBudget').value)||0);
+      let lines=DEMO.filter(p=>p.st==='reorder'||p.st==='stockout').map(p=>{const qty=Math.max(0,Math.ceil(days*p.run+(p.safety||0)-(p.stock||0)-(p.transit||0)));return {p,qty,cost:qty*p.unit};}).filter(l=>l.qty>0).sort((a,b)=>(a.p.stock/(a.p.run||1))-(b.p.stock/(b.p.run||1)));
+      let spent=0,incl=[],def=[]; for(const l of lines){ if(spent+l.cost<=budget){incl.push(l);spent+=l.cost;} else def.push(l);} const need=lines.reduce((s,l)=>s+l.cost,0);
+      $('dPlanRows').innerHTML=incl.map(l=>'<tr><td><b>'+l.p.n+'</b><div class="dsku">'+l.p.sku+'</div></td><td class="r num">'+fmt(l.qty)+'</td><td class="r num">'+fmt(l.cost)+'</td></tr>').join('')||'<tr><td colspan="3" class="dempty">Raise the budget to see your plan.</td></tr>';
+      $('dPlanCount').textContent=incl.length+(incl.length===1?' line':' lines')+(def.length?' · '+def.length+' deferred':'');
+      $('dPlanTotal').textContent='KES '+fmt(spent);
+      const chip=$('dChip'); if(need<=budget){chip.className='dchip ok';chip.textContent='You only need KES '+fmt(need)+' for '+days+' days';} else {chip.className='dchip warn';chip.textContent='Capped to budget · '+def.length+' deferred';}
+    }
+    function badge(st){return st==='stockout'?'<span class="dbadge bad">Out of stock</span>':st==='dead'?'<span class="dbadge mute">Dead stock</span>':st==='onway'?'<span class="dbadge acc">On route</span>':'<span class="dbadge warn">Reorder</span>';}
+    function inv(f){ const rows=DEMO.filter(p=>p.st===f); $('dInvRows').innerHTML=rows.map(p=>{const d=p.run>0?Math.round(p.stock/p.run):null; const mid=p.st==='onway'?('+'+p.oq+' · '+p.eta):(p.st==='dead'||!(p.run>0))?'-':d; return '<tr><td><b>'+p.n+'</b><div class="dsku">'+p.sku+'</div></td><td class="r num">'+p.stock+'</td><td class="r">'+mid+'</td><td>'+badge(p.st)+'</td></tr>';}).join('')||'<tr><td colspan="4" class="dempty">Nothing in this view.</td></tr>'; }
+    ['dBudget','dDays'].forEach(id=>{var e=$(id); if(e)e.addEventListener('input',plan);});
+    document.querySelectorAll('#dInvPills .dpill').forEach(p=>p.addEventListener('click',function(){document.querySelectorAll('#dInvPills .dpill').forEach(x=>x.classList.remove('on'));this.classList.add('on');inv(this.dataset.f);}));
+    if($('dPlanRows')){plan();inv('reorder');}
+  })();</script>
+</section>
+<section id="why" class="wrap">
+  <div class="sec-h"><h2>Stop guessing. Start knowing.</h2><p>Three things that quietly drain a growing store, and how Wezesha fixes each.</p></div>
+  <div class="grid3">
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><h3>Never sell out of a winner</h3><p>Wezesha watches what's selling on Shopify and tells you what to reorder before your bestsellers run dry, so you never lose a sale you could have made.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Free up trapped cash</h3><p>Stop over-buying slow stock. See exactly what's just sitting there tying up your money, and put it back into what moves.</p></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/></svg></div><h3>Plan in 2 minutes</h3><p>Type your budget and get a buy list ranked by urgency, straight from your Shopify sales. No spreadsheets, no gut feel.</p></div>
+  </div>
+</section>
+<section id="faq" class="wrap faqsec">
+  <div class="sec-h"><h2>Straight answers</h2><p>The questions Shopify store owners actually ask, answered straight.</p></div>
+  <div class="faqs"><details class="fq" open><summary>We already run on Shopify. Why do we need this?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Shopify shows you what already sold. It doesn't tell you what to reorder, how much, or what to skip. Wezesha reads your Shopify sales and turns them into a weekly buy list ranked by what's actually moving, so you stop guessing every single week.</div></details><details class="fq"><summary>How is this different from a Shopify inventory app?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Most apps just track stock levels. Wezesha forecasts demand, factors in your supplier lead times and safety stock, then caps the order to the cash you have. You get a decision, not another dashboard to read.</div></details><details class="fq"><summary>How does it know how much to order?<span class="chev" aria-hidden="true"></span></summary><div class="fa">You type your budget and how many days you want to cover. Wezesha builds the order for you, ranked by what's selling, with safety stock and lead times already in. Tap any line to see the exact math behind the number.</div></details><details class="fq"><summary>What about the cash stuck in slow stock?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Wezesha flags your dead stock, the SKUs just sitting there tying up money, so you stop reordering them and can clear or discount them. Your cash goes back into the products that actually sell.</div></details><details class="fq"><summary>We sell on more than one channel. Does that work?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Yes. Wezesha blends your other channels with Shopify so the forecast reflects everything you really sell, not just one storefront.</div></details><details class="fq"><summary>How long does setup take?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Minutes. You connect Shopify, and on your free demo call we set it up with your real products and build your first buy list live. You don't lift a finger.</div></details><details class="fq"><summary>Is my data safe?<span class="chev" aria-hidden="true"></span></summary><div class="fa">Yes. Your sales data is encrypted, never shared and never sold. It is used for one thing only, building your restock plan, and you can export or delete it any time.</div></details></div>
+</section>
+<section id="pricing" class="pricing"><div class="wrap">
+  <div class="sec-h"><h2>Simple pricing that grows with you</h2><p>Pick the plan that matches the catalogue you run today. Move up as your products or channels grow. Every plan starts with a free trial. Prices exclude VAT.</p></div>
+  <div class="plans"><div class="plan">
+    <div class="pname">Essential</div>
+    <div class="price"><span class="cur">KES</span> <span class="amt num">8,500</span></div>
+    <div class="pper">per month · excl. VAT</div>
+    <p class="pblurb">For established brands ready to stop guessing their reorders.</p>
+    <ul class="feats"><li>Up to 500 products</li><li>Core sales channels</li><li>Reorder & dead-stock alerts</li></ul>
+    <div class="pfit">Best for Shopify stores doing around KES 1M+ a month</div>
+    <a href="/book/" class="btn btn-ghost pcta">Start free</a>
+  </div><div class="plan pop"><div class="pop-b">Most popular</div>
+    <div class="pname">Growth</div>
+    <div class="price"><span class="cur">KES</span> <span class="amt num">15,000</span></div>
+    <div class="pper">per month · excl. VAT</div>
+    <p class="pblurb">For brands scaling across more products and channels.</p>
+    <ul class="feats"><li>Up to 1,000 products</li><li>Multi-channel</li><li>Priority support</li></ul>
+    <div class="pfit">Best for around KES 3M+ a month</div>
+    <a href="/book/" class="btn btn-accent pcta">Start free</a>
+  </div><div class="plan">
+    <div class="pname">Scale</div>
+    <div class="price"><span class="cur">KES</span> <span class="amt num">28,000</span></div>
+    <div class="pper">per month · excl. VAT</div>
+    <p class="pblurb">For larger operations with deeper catalogues.</p>
+    <ul class="feats"><li>Up to 2,000 products</li><li>Advanced forecasting</li><li>Onboarding support</li></ul>
+    <div class="pfit">Best for around KES 5M+ a month</div>
+    <a href="/book/" class="btn btn-ghost pcta">Start free</a>
+  </div><div class="plan">
+    <div class="pname">Enterprise</div>
+    <div class="price"><span class="cur">KES</span> <span class="amt num">42,000</span></div>
+    <div class="pper">per month · excl. VAT</div>
+    <p class="pblurb">For multi-brand groups and distributors.</p>
+    <ul class="feats"><li>Unlimited products</li><li>Multi-brand</li><li>Dedicated support</li></ul>
+    <div class="pfit">Best for KES 8M+ a month</div>
+    <a href="/book/" class="btn btn-ghost pcta">Start free</a>
+  </div></div>
+</div></section>
+<section class="book"><div class="wrap"><div class="pitch">
+    <h2>Book a free 15-minute demo</h2>
+    <p>We'll set Wezesha up with your real products and build your first restock plan live, on the call. You'll see exactly what to order this week before you hang up.</p>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-11"/></svg> <strong>We connect it. You don't lift a finger.</strong></div>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-11"/></svg> <strong>Your first order plan before you hang up.</strong></div>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-11"/></svg> If it doesn't show you money to save in 15 minutes, you owe nothing, and you keep the list.</div>
+    <div class="offer">Free for 30 days. No card needed.</div>
+    <div class="cta-row" style="justify-content:center;margin-top:24px"><a href="/book/" class="btn btn-accent">Book a free demo →</a><a href="https://wa.me/254758158195?text=Hi%20Wezesha!%20I'd%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> Chat on WhatsApp</a></div>
+</div></div></section>
+<footer>
+  <div class="brand"><div class="mark">W</div><div><b>Wezesha</b><small>Restock OS</small></div></div>
+  <div>Smart restocking for Kenyan shops · wezesha.app</div>
+  <div class="foot-wa"><a href="https://wa.me/254758158195?text=Hi%20Wezesha!%20I'd%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">WhatsApp +254 758 158 195</a></div>
+  <div class="foot-by">A product by <a href="https://simplydoneafrica.com" target="_blank" rel="noopener">Simplydone Africa</a></div>
+</footer>
+<a href="https://wa.me/254758158195?text=Hi%20Wezesha!%20I'd%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>Chat with us</span></a>
+<script>
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){ a.addEventListener('click', function(){ if(window.fbq) fbq('track','Contact'); }); });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>
